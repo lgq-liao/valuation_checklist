@@ -1,0 +1,32 @@
+providers:
+  # The application will try these data sources in order.
+  order:
+    - finnhub
+    - alpha_vantage
+    - yfinance
+
+weights:
+  financial_quality: 0.30
+  valuation: 0.25
+  growth_momentum: 0.15
+  moat: 0.15
+  risk_liquidity: 0.15
+
+thresholds:
+  # For score_fcf
+  fcf_to_revenue_min_for_half_score: -0.5
+
+  # For score_debt_level (net_debt_to_ebitda)
+  net_debt_to_ebitda_good: 1.0
+  net_debt_to_ebitda_bad: 4.0
+
+  # For score_pe
+  pe_good: 15.0
+  pe_bad: 30.0
+
+  # For score_pb
+  pb_good: 1.0
+  pb_bad: 3.0
+
+# WACC fallback for score_roic_vs_wacc
+wacc_fallback: 0.08
